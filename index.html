@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPulse Österreich – Deine Stimme für eine bessere Schule</title>
+
+  <!-- ============================================================
+       FONT IMPORTS
+       Verwendet: DM Sans (modern, Austrian authority feel) +
+                  Fraunces (Display-Akzent für Headlines)
+       → Zum Ändern: Einfach die Google Fonts URL unten anpassen.
+  ============================================================ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES (Design Tokens)
+       → Hier kannst du alle Farben zentral ändern.
+    ============================================================ */
+    :root {
+      --navy:       #1A2B48;   /* Primär: Marineblau (Header, Autorität) */
+      --navy-light: #2A3E63;   /* Etwas heller für Hover-Zustände */
+      --mint:       #2ECC71;   /* Sekundär: Mintgrün (positive Interaktion) */
+      --mint-dark:  #25a85c;   /* Dunkleres Mint für Hover */
+      --wine:       #A91D22;   /* Akzent: Weinrot (Österreich, Warnhinweise) */
+      --bg:         #F8FAFC;   /* Hintergrund: Helles Grau-Weiß */
+      --bg-card:    #FFFFFF;   /* Kartenoberfläche */
+      --text-main:  #1A2B48;   /* Primäre Textfarbe */
+      --text-muted: #5A6A82;   /* Gedämpfter Text, Untertitel */
+      --border:     #E2E8F0;   /* Randlinien */
+      --shadow-sm:  0 2px 8px rgba(26,43,72,0.08);
+      --shadow-md:  0 8px 30px rgba(26,43,72,0.12);
+      --shadow-lg:  0 20px 60px rgba(26,43,72,0.16);
+      --radius:     14px;
+      --radius-sm:  8px;
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-body:  'DM Sans', sans-serif;
+      --font-display: 'Fraunces', Georgia, serif;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; text-decoration: none; }
+
+    button {
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .tag--mint   { background: #d4f5e4; color: #1a7a47; }
+    .tag--navy   { background: #dce5f5; color: var(--navy); }
+    .tag--gray   { background: #e8ecf2; color: var(--text-muted); }
+    .tag--wine   { background: #fde8e8; color: var(--wine); }
+    .tag--gold   { background: #fef3cd; color: #8a6400; }
+
+    /* ============================================================
+       STICKY NAVIGATION
+       → Logo-Text: Zeile 1, Navigationspunkte: Zeile 2
+    ============================================================ -->
+    ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    /* Logo */
+    .nav__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    /* Puls-Icon als SVG-Animation */
+    .nav__logo-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .pulse-line {
+      stroke: var(--mint);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: pulseDraw 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseDraw {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.5; }
+    }
+
+    .nav__logo span { color: var(--mint); }
+
+    /* Navigation Links (Desktop) */
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav__links a {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .nav__links a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* CTA-Button in der Navigation */
+    .nav__cta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--mint);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 18px;
+      border-radius: 40px;
+      transition: var(--transition);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .nav__cta:hover {
+      background: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(46,204,113,0.4);
+    }
+
+    /* Hamburger für Mobile */
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      padding: 6px;
+    }
+
+    .nav__hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile Nav Drawer */
+    .nav__mobile {
+      display: none;
+      flex-direction: column;
+      background: var(--navy-light);
+      padding: 16px 20px 20px;
+      gap: 4px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav__mobile.open { display: flex; }
+
+    .nav__mobile a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .nav__mobile a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+    .nav__mobile .nav__cta {
+      margin-top: 8px;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    /* ============================================================
+       HERO SECTION
+       → Headline: Zeile ~230, Subheadline: ~235, Button: ~237
+    ============================================================ */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      padding: 90px 0 100px;
+      text-align: center;
+    }
+
+    /* Dekoratives Hintergrundmuster */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(46,204,113,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.04) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    /* Subtiles Gittermuster */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Österreich-Badge über der Headline */
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(169,29,34,0.2);
+      border: 1px solid rgba(169,29,34,0.4);
+      color: #ff8a8a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 40px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero__badge-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--wine);
+      border-radius: 50%;
+      animation: blink 2s ease infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+    }
+
+    .hero__headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    /* Mintgrüne Akzentfarbe im Headline-Text */
+    .hero__headline em {
+      font-style: normal;
+      color: var(--mint);
+    }
+
+    .hero__sub {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      color: rgba(255,255,255,0.72);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 400;
+      line-height: 1.7;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    /* Pulsierender Haupt-CTA-Button */
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--mint);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 16px 36px;
+      border-radius: 50px;
+      transition: var(--transition);
+      animation: fadeUp 0.6s 0.3s ease both, heroPulse 3s 1s ease-in-out infinite;
+      position: relative;
+    }
+
+    /* Sanfter Pulsiereffekt um den Button */
+    @keyframes heroPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(46,204,113,0.4); }
+      50%       { box-shadow: 0 0 0 14px rgba(46,204,113,0); }
+    }
+
+    .hero__cta:hover {
+      background: #fff;
+      transform: translateY(-3px);
+      animation: none;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Vertrauen-Metriken unter dem Button */
+    .hero__trust {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      animation: fadeUp 0.6s 0.45s ease both;
+    }
+
+    .hero__trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    .hero__trust-item svg { flex-shrink: 0; }
+
+    /* Wellenform-Trenner am Hero-Ende */
+    .hero__wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+      z-index: 2;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       WIE ES FUNKTIONIERT (Onboarding-Schritte)
+       → Titel und Beschreibungen der drei Schritte ab Zeile ~370
+    ============================================================ */
+    .steps {
+      padding: 80px 0 70px;
+      background: var(--bg);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mint-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .steps__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    /* Verbindungslinie zwischen den Schritten */
+    .steps__grid::before {
+      content: '';
+      position: absolute;
+      top: 48px;
+      left: calc(16.66% + 16px);
+      right: calc(16.66% + 16px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--mint), var(--navy));
+      opacity: 0.2;
+    }
+
+    .step {
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .step__icon-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .step:nth-child(1) .step__icon-wrap { background: #d4f5e4; }
+    .step:nth-child(2) .step__icon-wrap { background: #dce5f5; }
+    .step:nth-child(3) .step__icon-wrap { background: #fde8e8; }
+
+    .step__number {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step__title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .step__desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       INTERAKTIONS-KACHELN (Cards)
+       → Kartentitel und Untertitel: Zeile ~530
+    ============================================================ */
+    .cards-section {
+      padding: 0 0 90px;
+      background: var(--bg);
+    }
+
+    .cards__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      padding: 32px 28px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Farbiger Akzent-Balken oben auf der Karte */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      transition: var(--transition);
+    }
+
+    .card--mint::before   { background: var(--mint); }
+    .card--navy::before   { background: var(--navy); }
+    .card--grayblue::before { background: #6B7FA3; }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .card__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    .card--mint   .card__icon { background: #d4f5e4; }
+    .card--navy   .card__icon { background: #dce5f5; }
+    .card--grayblue .card__icon { background: #e8ecf2; }
+
+    .card__label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .card--mint   .card__label { color: var(--mint-dark); }
+    .card--navy   .card__label { color: var(--navy); }
+    .card--grayblue .card__label { color: #6B7FA3; }
+
+    .card__title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card__sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .card__arrow {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      color: var(--text-muted);
+    }
+
+    .card:hover .card__arrow {
+      background: var(--navy);
+      color: #fff;
+      transform: translate(2px, -2px);
+    }
+
+    /* ============================================================
+       MODALES FEEDBACK-FORMULAR
+       → Placeholder-Texte (Satzanfänge): Suche nach "data-placeholder"
+       → Respekt-Check-Text: Suche nach "respekt-check"
+    ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,20,40,0.6);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      padding: 36px 36px 32px;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .modal__close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .modal__close:hover { background: #fde8e8; color: var(--wine); }
+
+    .modal__title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .modal__subtitle {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    /* Formular-Elemente */
+    .form-group { margin-bottom: 20px; }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .form-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      resize: vertical;
+      background: var(--bg);
+      transition: var(--transition);
+      line-height: 1.6;
+    }
+
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--mint);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(46,204,113,0.12);
+    }
+
+    /* Charakter-Zähler */
+    .form-chars {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 5px;
+    }
+
+    .form-chars.warn { color: var(--wine); font-weight: 600; }
+
+    /* Respekt-Check-Box */
+    .respekt-check {
+      background: #f0f7ff;
+      border: 1.5px solid #c3deff;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .respekt-check label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .respekt-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--navy);
+    }
+
+    /* Absende-Button (deaktiviert bis Respekt-Check) */
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      border-radius: 50px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-submit:not(:disabled):hover {
+      background: var(--mint);
+      color: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(46,204,113,0.35);
+    }
+
+    /* Fehlermeldung Bad-Word-Filter */
+    .form-error {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #fde8e8;
+      border: 1px solid #f5a0a2;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      color: var(--wine);
+      font-size: 0.86rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .form-error.visible { display: flex; }
+
+    /* Erfolgsmeldung nach Absenden */
+    .form-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 0;
+      gap: 14px;
+    }
+
+    .form-success.visible { display: flex; }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #d4f5e4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    /* ============================================================
+       WALL OF PROGRESS (Feed)
+       → Beispielbeiträge: Im JavaScript-Teil (feedPosts-Array)
+       → Status-Labels: statusConfig-Objekt im JS
+    ============================================================ */
+    .feed-section {
+      padding: 80px 0 100px;
+      background: linear-gradient(180deg, var(--bg) 0%, #eef2f8 100%);
+    }
+
+    .feed__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .feed-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feed-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feed-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .feed-card__date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .feed-card__text {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .feed-card__anon {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .feed-card__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Status-Badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .status-badge--pruefung { background: #fef3cd; color: #8a6400; }
+    .status-badge--umgesetzt { background: #d4f5e4; color: #1a7a47; }
+    .status-badge--schulrat  { background: #dce5f5; color: var(--navy); }
+
+    /* Unterstützen-Button */
+    .support-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .support-btn:hover, .support-btn.active {
+      background: #d4f5e4;
+      border-color: var(--mint);
+      color: var(--mint-dark);
+      transform: scale(1.05);
+    }
+
+    .support-btn.active .support-heart { animation: heartPop 0.35s ease; }
+
+    @keyframes heartPop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.4); }
+      100% { transform: scale(1); }
+    }
+
+    /* ============================================================
+       FOOTER
+       → Texte unten im Footer-Block anpassen
+    ============================================================ */
+    .footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      padding: 40px 0;
+      font-size: 0.85rem;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer__logo {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer__logo span { color: var(--mint); }
+
+    .footer__links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer__links a {
+      color: rgba(255,255,255,0.5);
+      transition: var(--transition);
+    }
+
+    .footer__links a:hover { color: #fff; }
+
+    .footer__aut {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+    ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 320px;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ============================================================
+       RESPONSIVE: MOBILE FIRST
+    ============================================================ */
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .nav__cta   { display: none; }
+      .nav__hamburger { display: flex; }
+
+      .hero { padding: 60px 0 70px; }
+
+      .steps__grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .steps__grid::before { display: none; }
+
+      .step { padding: 24px 16px; }
+
+      .cards__grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .cards__grid .card { padding: 24px 22px 60px; }
+
+      .feed__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal { padding: 24px 20px 22px; }
+
+      .modal__title { font-size: 1.25rem; }
+
+      .footer__inner { flex-direction: column; text-align: center; }
+
+      .footer__links { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__trust { flex-direction: column; align-items: center; gap: 12px; }
+
+      .hero__cta { width: 100%; justify-content: center; }
+
+      .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION (Sticky Header)
+       → Logo-Text: "EduPulse" / Navlinks / CTA-Button unten
+  ============================================================ -->
+
+  <header class="nav" id="mainNav">
+    <div class="container">
+      <div class="nav__inner">
+
+```
+    <!-- Logo -->
+    <a href="#" class="nav__logo">
+      <!-- Puls-Icon als inline SVG -->
+      <svg class="nav__logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="pulse-line" d="M2 16 L8 16 L11 8 L15 24 L19 12 L22 16 L30 16" />
+      </svg>
+      <!-- → LOGO-TEXT hier ändern -->
+      Edu<span>Pulse</span>
+    </a>
+
+    <!-- Desktop-Navigation -->
+    <nav>
+      <ul class="nav__links">
+        <!-- → Navigationspunkte hier ändern -->
+        <li><a href="#steps">Wie es funktioniert</a></li>
+        <li><a href="#feed">Verhaltenskodex</a></li>
+        <li><a href="#feed">Anmelden</a></li>
+      </ul>
+    </nav>
+
+    <!-- CTA-Button Schule wählen -->
+    <!-- → Button-Text hier ändern -->
+    <button class="nav__cta" onclick="showToast('📍 Schulauswahl wird geladen …')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Meine Schule wählen
+    </button>
+
+    <!-- Hamburger Mobile -->
+    <button class="nav__hamburger" id="hamburgerBtn" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</div>
+
+<!-- Mobile Drawer -->
+<div class="nav__mobile" id="mobileMenu">
+  <a href="#steps">Wie es funktioniert</a>
+  <a href="#feed">Verhaltenskodex</a>
+  <a href="#feed">Anmelden</a>
+  <button class="nav__cta" onclick="showToast('📍 Schulauswahl wird geladen …')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+    Meine Schule wählen
+  </button>
+</div>
+```
+
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION
+       → Headline, Subheadline, Button-Text unten änderbar
+  ============================================================ -->
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero__inner">
+
+```
+    <!-- Österreich-Referenz-Badge -->
+    <!-- → Badge-Text hier ändern -->
+    <div class="hero__badge">
+      <div class="hero__badge-dot"></div>
+      Offizielles Partizipationsprojekt · Österreich
+    </div>
+
+    <!-- Haupt-Headline -->
+    <!-- → Headline-Text hier ändern (em = mintgrün) -->
+    <h1 class="hero__headline">
+      Deine Stimme für eine<br><em>bessere Schule.</em>
+    </h1>
+
+    <!-- Subheadline / Beschreibung -->
+    <!-- → Subheadline-Text hier ändern -->
+    <p class="hero__sub">
+      Teile Lob, äußere Lernwünsche und gestalte den Schulalltag aktiv mit.
+      Konstruktiv, sicher und zu 100&nbsp;% anonym.
+    </p>
+
+    <!-- Haupt-Call-to-Action-Button -->
+    <!-- → Button-Text hier ändern -->
+    <button class="hero__cta" onclick="openModal('mint')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Jetzt Impuls geben
+    </button>
+
+    <!-- Vertrauensmerkmale -->
+    <!-- → Trust-Items hier ändern -->
+    <div class="hero__trust">
+      <div class="hero__trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        100&nbsp;% Anonymität garantiert
+      </div>
+      <div class="hero__trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        Moderation durch Schulleitung
+      </div>
+      <div class="hero__trust-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        Für alle Schulen in Österreich
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Wellenförmiger Trenner -->
+<div class="hero__wave">
+  <svg viewBox="0 0 1440 50" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:50px;">
+    <path d="M0 50 L0 30 Q360 0 720 30 Q1080 60 1440 30 L1440 50 Z" fill="#F8FAFC"/>
+  </svg>
+</div>
+```
+
+  </section>
+
+  <!-- ============================================================
+       WIE ES FUNKTIONIERT – 3 Schritte
+       → Texte in den .step-Blöcken ändern
+  ============================================================ -->
+
+  <section class="steps" id="steps">
+    <div class="container">
+      <div class="section-header">
+        <!-- → Bereichs-Titel hier ändern -->
+        <div class="section-eyebrow">So einfach geht's</div>
+        <h2 class="section-title">Drei Schritte zum Wandel</h2>
+        <p class="section-sub">Dein Feedback wird konstruktiv kanalisiert und direkt an die richtigen Stellen weitergeleitet.</p>
+      </div>
+
+```
+  <div class="steps__grid">
+
+    <!-- Schritt 1 -->
+    <div class="step">
+      <div class="step__icon-wrap">
+        <span>🎯</span>
+        <div class="step__number">1</div>
+      </div>
+      <!-- → Schritt-Titel und -Beschreibung hier ändern -->
+      <div class="step__title">Auswählen</div>
+      <p class="step__desc">Wähle die Kategorie, die am besten zu deinem Anliegen passt – ob Lob, Lernwunsch oder Strukturvorschlag.</p>
+    </div>
+
+    <!-- Schritt 2 -->
+    <div class="step">
+      <div class="step__icon-wrap">
+        <span>✍️</span>
+        <div class="step__number">2</div>
+      </div>
+      <!-- → Schritt-Titel und -Beschreibung hier ändern -->
+      <div class="step__title">Schreiben</div>
+      <p class="step__desc">Formuliere deinen Beitrag konstruktiv. Wir helfen dir mit konkreten Satzanfängen und einem Respekt-Check.</p>
+    </div>
+
+    <!-- Schritt 3 -->
+    <div class="step">
+      <div class="step__icon-wrap">
+        <span>🚀</span>
+        <div class="step__number">3</div>
+      </div>
+      <!-- → Schritt-Titel und -Beschreibung hier ändern -->
+      <div class="step__title">Bewirken</div>
+      <p class="step__desc">Sammle Unterstützung von Mitschüler:innen und verfolge, wie dein Beitrag im Schulrat behandelt wird.</p>
+    </div>
+
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- ============================================================
+       INTERAKTIONS-KACHELN (Die drei Haupt-Kategorien)
+       → Kartentitel, Untertitel und Icons hier ändern
+  ============================================================ -->
+
+  <section class="cards-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Dein Impuls</div>
+        <h2 class="section-title">Wo möchtest du ansetzen?</h2>
+      </div>
+
+```
+  <div class="cards__grid">
+
+    <!-- Kachel A: Lob & Anerkennung -->
+    <div class="card card--mint" onclick="openModal('mint')">
+      <div class="card__icon">🌱</div>
+      <!-- → Kachel-Kategorie hier ändern -->
+      <div class="card__label">Lob &amp; Anerkennung</div>
+      <!-- → Kachel-Titel hier ändern -->
+      <h3 class="card__title">Wertschätzung</h3>
+      <!-- → Kachel-Untertitel hier ändern -->
+      <p class="card__sub">Was läuft bereits super? Teile, was dir an deiner Schule gefällt.</p>
+      <div class="card__arrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
+    <!-- Kachel B: Lern-Impulse -->
+    <div class="card card--navy" onclick="openModal('navy')">
+      <div class="card__icon">📚</div>
+      <div class="card__label">Lern-Impulse</div>
+      <h3 class="card__title">Lernkultur</h3>
+      <p class="card__sub">Wie möchtest du lernen? Teile deine Ideen für besseren Unterricht.</p>
+      <div class="card__arrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
+    <!-- Kachel C: Struktur-Vorschlag -->
+    <div class="card card--grayblue" onclick="openModal('gray')">
+      <div class="card__icon">🏫</div>
+      <div class="card__label">Struktur-Vorschlag</div>
+      <h3 class="card__title">Schulalltag</h3>
+      <p class="card__sub">Was können wir verbessern? Deine Ideen für den Alltag an der Schule.</p>
+      <div class="card__arrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+```
+
+  </section>
+
+  <!-- ============================================================
+       WALL OF PROGRESS (Feed mit Beispielbeiträgen)
+       → Beiträge werden dynamisch aus dem JS-Array "feedPosts" geladen
+       → Dort findest du Kategorie, Datum, Text und Status
+  ============================================================ -->
+
+  <section class="feed-section" id="feed">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Schulgemeinschaft</div>
+        <h2 class="section-title">Wall of Progress</h2>
+        <p class="section-sub">Aktuelle Impulse aus deiner Schulgemeinschaft – und ihr Weg zur Umsetzung.</p>
+      </div>
+
+```
+  <!-- Karten werden per JavaScript gerendert -->
+  <div class="feed__grid" id="feedGrid"></div>
+</div>
+```
+
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       → Texte im Footer unten ändern
+  ============================================================ -->
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__logo">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path stroke="#2ECC71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M2 16 L8 16 L11 8 L15 24 L19 12 L22 16 L30 16"/></svg>
+          Edu<span>Pulse</span> Österreich
+        </div>
+        <nav class="footer__links">
+          <!-- → Footer-Links hier ändern -->
+          <a href="#">Datenschutz</a>
+          <a href="#">Impressum</a>
+          <a href="#">Verhaltenskodex</a>
+          <a href="#">Kontakt</a>
+        </nav>
+        <div class="footer__aut">
+          <!-- Österreich-Farben als kleine Flagge -->
+          <span style="display:flex;gap:2px;">
+            <span style="width:14px;height:10px;background:#ED2939;border-radius:1px 1px 0 0;display:block;"></span>
+            <span style="width:14px;height:10px;background:#fff;display:block;"></span>
+            <span style="width:14px;height:10px;background:#ED2939;border-radius:0 0 1px 1px;display:block;"></span>
+          </span>
+          <!-- → Copyright-Text hier ändern -->
+          &copy; 2025 EduPulse Österreich
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       MODALES FEEDBACK-FORMULAR (wird per JS geöffnet)
+       → Satzanfänge/Placeholder: im JS-Objekt "modalConfig"
+  ============================================================ -->
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal" id="modal">
+      <div class="modal__header">
+        <div>
+          <h2 class="modal__title" id="modalTitle">Dein Impuls</h2>
+          <p class="modal__subtitle" id="modalSubtitle">Konstruktiv, anonym und wirkungsvoll.</p>
+        </div>
+        <button class="modal__close" onclick="closeModal()" aria-label="Schließen">✕</button>
+      </div>
+
+```
+  <!-- Hauptformular -->
+  <div id="formView">
+    <div class="form-group">
+      <label class="form-label" for="feedbackText">Dein Beitrag</label>
+      <!-- Satzanfang-Placeholder wird dynamisch aus modalConfig gesetzt -->
+      <textarea
+        class="form-textarea"
+        id="feedbackText"
+        rows="5"
+        maxlength="500"
+        placeholder="Schreibe hier …"
+        oninput="handleTextInput(this)"
+      ></textarea>
+      <div class="form-chars" id="charCount">0 / 500 Zeichen</div>
+    </div>
+
+    <!-- Fehlermeldung Bad-Word-Filter -->
+    <div class="form-error" id="formError">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <!-- → Fehlermeldungs-Text hier ändern -->
+      Dein Beitrag enthält unangemessene Ausdrücke. Bitte formuliere konstruktiv und respektvoll.
+    </div>
+
+    <!-- Respekt-Check (Pflichtfeld) -->
+    <!-- → Respekt-Check-Text hier ändern -->
+    <div class="respekt-check">
+      <label>
+        <input type="checkbox" id="respektCheck" onchange="handleCheckbox()" />
+        <span>
+          Ich bestätige, dass mein Beitrag konstruktiv und respektvoll formuliert ist.
+          Ich möchte damit zum positiven Miteinander in meiner Schulgemeinschaft beitragen.
+        </span>
+      </label>
+    </div>
+
+    <!-- Absende-Button (deaktiviert bis Checkbox aktiv) -->
+    <!-- → Button-Text hier ändern -->
+    <button class="btn-submit" id="submitBtn" disabled onclick="submitForm()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"/></svg>
+      Impuls abgeben
+    </button>
+  </div>
+
+  <!-- Erfolgsmeldung (nach Absenden) -->
+  <div class="form-success" id="successView">
+    <div class="success-icon">✅</div>
+    <!-- → Erfolgsmeldung hier ändern -->
+    <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--navy);font-weight:700;">Dein Impuls wurde eingereicht!</h3>
+    <p style="color:var(--text-muted);font-size:0.9rem;max-width:360px;">
+      Vielen Dank für deinen konstruktiven Beitrag. Er wird jetzt moderiert und erscheint
+      danach auf dem Wall of Progress. Du kannst die Umsetzung dort verfolgen.
+    </p>
+    <button class="btn-submit" style="max-width:200px;margin-top:8px;" onclick="closeModal()">Schließen</button>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- Toast Notification -->
+
+  <div class="toast" id="toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+
+  <script>
+    /* ===========================================================
+       BAD-WORD-FILTER
+       → Hier kannst du Begriffe hinzufügen oder entfernen.
+       Alle Einträge werden in Kleinbuchstaben verglichen.
+    =========================================================== */
+    const BAD_WORDS = [
+      'idiot', 'blödmann', 'blöd', 'scheiß', 'scheiße', 'arsch', 'arschloch',
+      'dumm', 'depp', 'vollidiot', 'versager', 'dreck', 'wichser', 'hurensohn',
+      'trottel', 'opfer', 'spast', 'behindert', 'loser', 'hasser', 'hass',
+      'hater', 'krank', 'assi', 'freak',
+      // Englische Begriffe
+      'stupid', 'dumb', 'idiot', 'loser', 'moron', 'jerk', 'hate'
+    ];
+
+    /**
+     * Prüft ob ein Text einen Bad-Word enthält.
+     * @param {string} text - Der zu prüfende Text
+     * @returns {boolean} true = enthält Bad-Word
+     */
+    function containsBadWord(text) {
+      const lower = text.toLowerCase();
+      return BAD_WORDS.some(word => lower.includes(word));
+    }
+
+    /* ===========================================================
+       MODAL-KONFIGURATION
+       → Hier kannst du Titel, Untertitel und Satzanfänge
+         für jede der drei Kategorien anpassen.
+    =========================================================== */
+    const modalConfig = {
+      mint: {
+        title: '🌱 Wertschätzung',
+        subtitle: 'Teile, was du an deiner Schule schätzt.',
+        // → Placeholder/Satzanfang für Kachel A
+        placeholder: 'Ich möchte hervorheben, dass …'
+      },
+      navy: {
+        title: '📚 Lernkultur',
+        subtitle: 'Wie würdest du deinen Unterricht gestalten?',
+        // → Placeholder/Satzanfang für Kachel B
+        placeholder: 'Ich wünsche mir für unsere Klasse, dass …'
+      },
+      gray: {
+        title: '🏫 Schulalltag',
+        subtitle: 'Dein Vorschlag zur Verbesserung der Schulstruktur.',
+        // → Placeholder/Satzanfang für Kachel C
+        placeholder: 'Ein konkreter Verbesserungsvorschlag von mir ist …'
+      }
+    };
+
+    let currentCategory = 'mint';
+
+    /**
+     * Öffnet das modale Feedback-Formular.
+     * @param {string} type - 'mint', 'navy' oder 'gray'
+     */
+    function openModal(type) {
+      currentCategory = type;
+      const cfg = modalConfig[type];
+
+      document.getElementById('modalTitle').textContent    = cfg.title;
+      document.getElementById('modalSubtitle').textContent = cfg.subtitle;
+      document.getElementById('feedbackText').placeholder  = cfg.placeholder;
+
+      // Formular zurücksetzen
+      document.getElementById('feedbackText').value = '';
+      document.getElementById('respektCheck').checked = false;
+      document.getElementById('submitBtn').disabled = true;
+      document.getElementById('formError').classList.remove('visible');
+      document.getElementById('charCount').textContent = '0 / 500 Zeichen';
+      document.getElementById('charCount').classList.remove('warn');
+      document.getElementById('formView').style.display  = '';
+      document.getElementById('successView').classList.remove('visible');
+
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Schließt das modale Fenster.
+     */
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Overlay-Klick schließt Modal
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Escape-Taste schließt Modal
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /**
+     * Wird beim Tippen im Textarea aufgerufen.
+     * Aktualisiert Zeichenzähler und prüft Bad-Words.
+     */
+    function handleTextInput(el) {
+      const len  = el.value.length;
+      const cnt  = document.getElementById('charCount');
+      const warn = len > 400;
+      cnt.textContent = `${len} / 500 Zeichen`;
+      cnt.classList.toggle('warn', warn);
+
+      const hasBad = containsBadWord(el.value);
+      document.getElementById('formError').classList.toggle('visible', hasBad);
+
+      updateSubmitBtn();
+    }
+
+    /**
+     * Wird beim Ändern der Respekt-Checkbox aufgerufen.
+     */
+    function handleCheckbox() { updateSubmitBtn(); }
+
+    /**
+     * Aktiviert oder deaktiviert den Absende-Button.
+     * Bedingungen: Checkbox aktiv + Text vorhanden + kein Bad-Word.
+     */
+    function updateSubmitBtn() {
+      const text    = document.getElementById('feedbackText').value.trim();
+      const checked = document.getElementById('respektCheck').checked;
+      const hasBad  = containsBadWord(document.getElementById('feedbackText').value);
+
+      document.getElementById('submitBtn').disabled = !(checked && text.length >= 10 && !hasBad);
+    }
+
+    /**
+     * Simuliert das Absenden des Formulars.
+     * Hier kannst du eine echte API-Anfrage einbauen.
+     */
+    function submitForm() {
+      const text = document.getElementById('feedbackText').value.trim();
+
+      // Sicherheitsprüfung (sollte durch Button-Deaktivierung abgedeckt sein)
+      if (containsBadWord(text)) {
+        document.getElementById('formError').classList.add('visible');
+        return;
+      }
+
+      // Formular ausblenden, Erfolgsmeldung zeigen
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').classList.add('visible');
+
+      // Neuen Beitrag oben im Feed einfügen (Demo)
+      const categoryMap = { mint: 'Wertschätzung', navy: 'Lernkultur', gray: 'Schulalltag' };
+      const tagMap = { mint: 'tag--mint', navy: 'tag--navy', gray: 'tag--gray' };
+      prependFeedCard({
+        category: categoryMap[currentCategory],
+        tagClass: tagMap[currentCategory],
+        date: 'Gerade eben',
+        text: text,
+        status: 'pruefung',
+        supports: 0
+      });
+    }
+
+    /* ===========================================================
+       WALL OF PROGRESS – FEED-DATEN
+       → Hier kannst du Beispiel-Beiträge hinzufügen oder ändern.
+       Felder:
+         category  – Angezeigter Kategorie-Name
+         tagClass  – CSS-Klasse für den farbigen Tag
+         date      – Datum als Text
+         text      – Der anonyme Beitragstext
+         status    – 'pruefung', 'umgesetzt' oder 'schulrat'
+         supports  – Startanzahl der Unterstützungen
+    =========================================================== */
+    const feedPosts = [
+      {
+        category: 'Lernkultur',
+        tagClass: 'tag--navy',
+        date: '14. März 2025',
+        text: 'Ich wünsche mir für unsere Klasse, dass wir mehr Projektarbeit in Gruppen machen dürfen, damit wir uns gegenseitig unterstützen können.',
+        status: 'schulrat',
+        supports: 47
+      },
+      {
+        category: 'Wertschätzung',
+        tagClass: 'tag--mint',
+        date: '12. März 2025',
+        text: 'Ich möchte hervorheben, dass unsere Lehrerin in Mathematik immer extra Zeit nimmt, wenn jemand etwas nicht verstanden hat. Das hilft uns sehr.',
+        status: 'umgesetzt',
+        supports: 89
+      },
+      {
+        category: 'Schulalltag',
+        tagClass: 'tag--gray',
+        date: '10. März 2025',
+        text: 'Ein konkreter Verbesserungsvorschlag von mir ist, dass wir in der Pause einen ruhigen Bereich bekommen, wo man sich erholen oder lesen kann.',
+        status: 'pruefung',
+        supports: 31
+      },
+      {
+        category: 'Lernkultur',
+        tagClass: 'tag--navy',
+        date: '8. März 2025',
+        text: 'Ich wünsche mir für unsere Klasse, dass Hausübungen digital abgegeben werden können, um Papier zu sparen und die Übersicht zu verbessern.',
+        status: 'schulrat',
+        supports: 62
+      },
+      {
+        category: 'Schulalltag',
+        tagClass: 'tag--gray',
+        date: '5. März 2025',
+        text: 'Ein konkreter Verbesserungsvorschlag ist, dass die Schulküche auch vegane Menüoptionen anbietet – für mehr Vielfalt und Rücksicht auf alle.',
+        status: 'umgesetzt',
+        supports: 114
+      },
+      {
+        category: 'Wertschätzung',
+        tagClass: 'tag--mint',
+        date: '2. März 2025',
+        text: 'Ich möchte hervorheben, dass das Schulgebäude immer sehr sauber und ordentlich ist. Das macht das Lernen viel angenehmer.',
+        status: 'pruefung',
+        supports: 23
+      }
+    ];
+
+    /* Status-Konfiguration */
+    /* → Status-Label-Texte hier ändern */
+    const statusConfig = {
+      pruefung: { label: '⏳ In Prüfung',    cls: 'status-badge--pruefung' },
+      umgesetzt:{ label: '✅ Umgesetzt',      cls: 'status-badge--umgesetzt' },
+      schulrat: { label: '🏛️ Im Schulrat',   cls: 'status-badge--schulrat'  }
+    };
+
+    /**
+     * Erstellt das HTML für eine einzelne Feed-Karte.
+     */
+    function buildFeedCard(post, index) {
+      const st = statusConfig[post.status];
+      return `
+        <div class="feed-card" id="feedCard-${index}">
+          <div class="feed-card__top">
+            <span class="tag ${post.tagClass}">${post.category}</span>
+            <span class="feed-card__date">${post.date}</span>
+          </div>
+          <p class="feed-card__text">${escapeHtml(post.text)}</p>
+          <div class="feed-card__anon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Anonym eingereicht
+          </div>
+          <div class="feed-card__bottom">
+            <span class="status-badge ${st.cls}">${st.label}</span>
+            <button
+              class="support-btn"
+              id="supportBtn-${index}"
+              onclick="toggleSupport(${index}, ${post.supports})"
+              aria-label="Beitrag unterstützen"
+            >
+              <span class="support-heart">❤️</span>
+              <span id="supportCount-${index}">${post.supports}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Rendert alle Feed-Karten in den Container.
+     */
+    function renderFeed() {
+      const grid = document.getElementById('feedGrid');
+      grid.innerHTML = feedPosts.map((p, i) => buildFeedCard(p, i)).join('');
+    }
+
+    /**
+     * Fügt eine neue Karte oben im Feed ein (nach Absenden).
+     */
+    function prependFeedCard(post) {
+      const grid  = document.getElementById('feedGrid');
+      const index = 'new-' + Date.now();
+      const st    = statusConfig[post.status];
+      const html  = `
+        <div class="feed-card" id="feedCard-${index}" style="animation:fadeUp 0.5s ease both;">
+          <div class="feed-card__top">
+            <span class="tag ${post.tagClass}">${post.category}</span>
+            <span class="feed-card__date">${post.date}</span>
+          </div>
+          <p class="feed-card__text">${escapeHtml(post.text)}</p>
+          <div class="feed-card__anon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Anonym eingereicht
+          </div>
+          <div class="feed-card__bottom">
+            <span class="status-badge ${st.cls}">${st.label}</span>
+            <button class="support-btn" onclick="toggleSupport('${index}', 0)" aria-label="Beitrag unterstützen">
+              <span class="support-heart">❤️</span>
+              <span id="supportCount-${index}">0</span>
+            </button>
+          </div>
+        </div>
+      `;
+      grid.insertAdjacentHTML('afterbegin', html);
+    }
+
+    /* Support-Status-Map (verhindert mehrfaches Klicken) */
+    const supportState = {};
+
+    /**
+     * Schaltet den Unterstützen-Status einer Feed-Karte um.
+     */
+    function toggleSupport(index, baseCount) {
+      const btn   = document.getElementById(`feedCard-${index}`)?.querySelector('.support-btn');
+      const count = document.getElementById(`supportCount-${index}`);
+      if (!btn || !count) return;
+
+      if (!supportState[index]) {
+        supportState[index] = baseCount;
+      }
+
+      const isActive = btn.classList.contains('active');
+      if (isActive) {
+        btn.classList.remove('active');
+        supportState[index]--;
+      } else {
+        btn.classList.add('active');
+        supportState[index]++;
+      }
+      count.textContent = supportState[index];
+    }
+
+    /* ===========================================================
+       HAMBURGER MENÜ (Mobile)
+    =========================================================== */
+    document.getElementById('hamburgerBtn').addEventListener('click', function() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('open');
+    });
+
+    /* ===========================================================
+       TOAST NOTIFICATION
+       @param {string} message – Anzuzeigende Nachricht
+    =========================================================== */
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    /**
+     * Escaped HTML-Sonderzeichen zur XSS-Prävention.
+     */
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /* ===========================================================
+       SCROLL-ANIMATION (Intersection Observer)
+       Elemente gleiten beim Scrollen ein.
+    =========================================================== */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.step, .card, .feed-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+
+    /* ===========================================================
+       INITIALISIERUNG
+    =========================================================== */
+    renderFeed();
+  </script>
+
+</body>
+</html>
